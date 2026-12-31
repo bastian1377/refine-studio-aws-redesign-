@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ACCEPTED_IMAGE_TYPES, serviceTextSchema, type ServiceText } from "@marigold/shared"
+import { ACCEPTED_IMAGE_TYPES, serviceTextSchema, type ServiceText } from "@refinery/shared"
 import { Loader2 } from "lucide-react"
 import { Field, FieldError } from "@/components/admin/form-field"
 import { useAdminAction } from "@/components/admin/use-admin-action"

@@ -10,50 +10,66 @@ export type Stylist = {
   booking_platform: string | null
 }
 
-/** Made-up people. The stack loads them into DynamoDB when it is first created. */
+const booksy = (path: string) => `https://booksy.com/en-us/${path}`
+
+/** The stack loads these into DynamoDB when it is first created. */
 export const defaultStylists: Stylist[] = [
   {
     id: "stylist1",
-    name: "Ana Example",
+    name: "Yanet Mendoza",
     role: "Senior Stylist",
-    bio: "Haircuts, color and styling",
-    phone: "(555) 555-0101",
-    booking_url: "https://example.com/book/ana",
-    booking_platform: null,
+    bio: "Haircuts, beard trims, kids haircuts",
+    phone: "(432) 385-9381",
+    booking_url: booksy("92903_yanet-kutz_barber-shop_36585_odessa#ba_s=sh_1"),
+    booking_platform: "Booksy",
   },
   {
     id: "stylist2",
-    name: "Ben Sample",
+    name: "Jose Luis Sanchez",
     role: "Barber",
-    bio: "Fades, beard trims, kids haircuts",
-    phone: "(555) 555-0102",
-    booking_url: "https://example.com/book/ben",
-    booking_platform: "Example Booking",
-  },
-  {
-    id: "stylist3",
-    name: "Cleo Demo",
-    role: "Nail Technician",
-    bio: "Manicures, pedicures, nail art",
-    phone: null,
-    booking_url: "https://example.com/book/cleo",
-    booking_platform: "Example Booking",
+    bio: "Male haircuts, beard trims, kids haircuts",
+    phone: "(432) 813-6873",
+    booking_url: booksy("1132148_joseluis-sanchez_barber-shop_36585_odessa#ba_s=sh_1"),
+    booking_platform: "Booksy",
   },
   {
     id: "stylist4",
-    name: "Dani Placeholder",
-    role: "Lash Artist",
-    bio: "Lash extensions, lifts and waxing",
-    phone: "(555) 555-0104",
+    name: "Pam Chavez",
+    role: "Barber",
+    bio: "Male haircuts, beard trims",
+    phone: "(432) 853-6030",
+    booking_url: booksy("1290693_pam_barber-shop_36585_odessa#ba_s=sr_1"),
+    booking_platform: "Booksy",
+  },
+  {
+    id: "stylist5",
+    name: "Dahayra Arellano",
+    role: "Lash Artist, Cosmetologist",
+    bio: "Lash extensions, cosmetology",
+    phone: null,
+    booking_url: "https://glambydee1993.glossgenius.com/services",
+    booking_platform: "GlossGenius",
+  },
+  {
+    id: "stylist6",
+    name: "Destanie Bejarano",
+    role: "Hair Stylist",
+    bio: "Haircuts",
+    phone: "(432) 225-2899",
     booking_url: null,
     booking_platform: null,
   },
 ]
 
-/** Pictures that ship with the site, used until the owner uploads one. */
-export const defaultStylistPhotos: Record<string, string> = Object.fromEntries(
-  defaultStylists.map(({ id }) => [id, `/sample/${id}.svg`]),
-)
+/** Photos that ship with the site, used until the owner uploads one. */
+export const defaultStylistPhotos: Record<string, string> = {
+  stylist1: "/images/yanet.jpg",
+  stylist2: "/images/jose-luis.jpg",
+  stylist4:
+    "https://d2zdpiztbgorvt.cloudfront.net/region1/us/1290693/biz_photo/e15a870df7ff4b4da49b6d5eac3888-pam-biz-photo-910db9f2679f40e3b1707a30ba21ba-booksy.jpeg?size=640x427",
+  stylist5: "/images/dahayra.jpg",
+  stylist6: "/images/destanie.jpg",
+}
 
 export function isHttpsUrl(value: string) {
   if (/\s/.test(value) || !value.startsWith("https://")) return false

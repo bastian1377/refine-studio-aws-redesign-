@@ -1,6 +1,6 @@
 "use client"
 
-import { resolveSlot, serviceCategories, stylistSlot } from "@marigold/shared"
+import { resolveSlot, serviceCategories, stylistSlot } from "@refinery/shared"
 import { useContent } from "@/components/admin/content-provider"
 import { StylistManager } from "@/components/admin/stylist-manager"
 

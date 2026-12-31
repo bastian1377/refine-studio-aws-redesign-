@@ -7,7 +7,7 @@ import {
   PutCommand,
   QueryCommand,
 } from "@aws-sdk/lib-dynamodb"
-import { stylistSlotKey, type ServiceText, type SlotSection, type StoredContent, type Stylist } from "@marigold/shared"
+import { stylistSlotKey, type ServiceText, type SlotSection, type StoredContent, type Stylist } from "@refinery/shared"
 import { UserError } from "./http"
 
 /**

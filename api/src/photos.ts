@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto"
 import { CopyObjectCommand, DeleteObjectCommand, GetObjectCommand, NoSuchKey, S3Client } from "@aws-sdk/client-s3"
 import { createPresignedPost } from "@aws-sdk/s3-presigned-post"
-import { MAX_UPLOAD_BYTES, sniffImage } from "@marigold/shared"
+import { MAX_UPLOAD_BYTES, sniffImage } from "@refinery/shared"
 import { UserError } from "./http"
 
 /**

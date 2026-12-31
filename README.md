@@ -1,8 +1,8 @@
-# Marigold Studio on AWS
+# Refinery Studio on AWS
 
 A salon website with an owner's dashboard, built entirely from AWS serverless services and defined in code with the AWS CDK. One command creates it and one command deletes it.
 
-Visitors browse services, a gallery and stylists. The owner logs in at `/admin/` to change photos, services and stylists without touching code. It is a rebuild of a salon site I first made with Vercel and Supabase. The salon, people, reviews and contact details here are made up.
+Visitors browse services, a gallery and stylists. The owner logs in at `/admin/` to change photos, services and stylists without touching code. It is a rebuild of a site I first made for a real salon with Vercel and Supabase. The owner agreed to the content being used here, under a different name. This is a portfolio project, not the salon's own website.
 
 ![The website's home page](docs/images/home.png)
 
@@ -77,6 +77,7 @@ Open <http://localhost:3000>, or <http://localhost:3000/admin/> with `owner@exam
 [Deploying](docs/deploying.md) goes step by step, starting with the spending alert. In short:
 
 ```bash
+aws login                                          # sign in through the browser, no access keys
 npm run bootstrap                                  # once per AWS account and Region
 ALERT_EMAIL=you@example.com npm run deploy:alert   # the spending alert, first
 npm run deploy                                     # the website; prints its address

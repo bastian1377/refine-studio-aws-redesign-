@@ -124,10 +124,10 @@ test("deleting a stylist deletes their photo", async () => {
 
 test("details are kept when their photo fails", async () => {
   photos.publish.mockRejectedValueOnce(new Error("S3 is down"))
-  const { status, body } = await request("PUT", "services/barber-skin-fade", {
+  const { status, body } = await request("PUT", "services/barber-mens-haircuts-jose", {
     title: "Fade", description: "", price: "$45", duration: "", ...upload,
   })
   expect(status).toBe(200)
   expect(body.warning).toContain("the photo was not")
-  expect((await content()).serviceText["barber-skin-fade"].price).toBe("$45")
+  expect((await content()).serviceText["barber-mens-haircuts-jose"].price).toBe("$45")
 })

@@ -1,12 +1,12 @@
 {
-  "name": "@marigold/infra",
+  "name": "@refinery/infra",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": { "cdk": "cdk", "typecheck": "tsc" },
   "dependencies": {
     "@aws-sdk/util-dynamodb": "^3.900.0",
-    "@marigold/shared": "*",
+    "@refinery/shared": "*",
     "aws-cdk-lib": "^2.280.0",
     "constructs": "^10.4.0"
   },

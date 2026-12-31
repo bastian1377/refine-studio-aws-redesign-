@@ -1,5 +1,5 @@
 {
-  "name": "marigold-studio-aws",
+  "name": "refinery-studio-aws",
   "private": true,
   "type": "module",
   "engines": {
@@ -18,10 +18,10 @@
     "test": "vitest run",
     "synth": "npm run build && npm run cdk -w infra -- synth --quiet",
     "bootstrap": "npm run build && npm run cdk -w infra -- bootstrap",
-    "deploy:alert": "npm run build && npm run cdk -w infra -- deploy MarigoldBudget --strict",
-    "deploy": "npm run build && npm run cdk -w infra -- deploy MarigoldSite",
+    "deploy:alert": "npm run build && npm run cdk -w infra -- deploy RefineryBudget --strict",
+    "deploy": "npm run build && npm run cdk -w infra -- deploy RefinerySite",
     "add-admin": "tsx scripts/add-admin.ts",
-    "destroy": "npm run build && npm run cdk -w infra -- destroy MarigoldSite"
+    "destroy": "npm run build && npm run cdk -w infra -- destroy RefinerySite"
   },
   "devDependencies": {
     "@aws-sdk/client-cloudformation": "^3.1200.0",

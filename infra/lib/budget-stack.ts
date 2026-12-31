@@ -11,9 +11,9 @@ const MONTHLY_LIMIT_USD = 5
  */
 export class BudgetStack extends Stack {
   constructor(scope: Construct, id: string, { email, ...props }: StackProps & { email?: string }) {
-    super(scope, id, { ...props, description: "Marigold Studio: spending alert" })
+    super(scope, id, { ...props, description: "Refinery Studio: spending alert" })
 
-    if (!email) Annotations.of(this).addWarningV2("marigold:no-email", "Set ALERT_EMAIL before deploying this stack.")
+    if (!email) Annotations.of(this).addWarningV2("refinery:no-email", "Set ALERT_EMAIL before deploying this stack.")
     const subscribers = [{ subscriptionType: "EMAIL", address: email ?? "set-ALERT_EMAIL@example.com" }]
     const alert = (notificationType: "ACTUAL" | "FORECASTED", percent: number) => ({
       notification: {

@@ -15,7 +15,7 @@ import { LogGroup, RetentionDays } from "aws-cdk-lib/aws-logs"
 import * as s3 from "aws-cdk-lib/aws-s3"
 import { BucketDeployment, CacheControl, Source } from "aws-cdk-lib/aws-s3-deployment"
 import { AwsCustomResource, AwsCustomResourcePolicy, PhysicalResourceId } from "aws-cdk-lib/custom-resources"
-import { defaultStylists } from "@marigold/shared"
+import { defaultStylists } from "@refinery/shared"
 import type { Construct } from "constructs"
 
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url))
@@ -28,7 +28,7 @@ export type SiteStackProps = StackProps & {
 /** The whole website: one stack to create, one to delete. */
 export class SiteStack extends Stack {
   constructor(scope: Construct, id: string, { websiteDir = path("../../web/out"), ...props }: SiteStackProps = {}) {
-    super(scope, id, { ...props, description: "Marigold Studio: serverless salon website" })
+    super(scope, id, { ...props, description: "Refinery Studio: serverless salon website" })
 
     // ============================================================ Data
 
@@ -148,7 +148,7 @@ export class SiteStack extends Stack {
             "default-src 'self'",
             "script-src 'self' 'unsafe-inline'", // Next.js puts small start-up scripts in the page
             "style-src 'self' 'unsafe-inline'",
-            "img-src 'self' blob: data:",
+            "img-src 'self' blob: data: https://d2zdpiztbgorvt.cloudfront.net", // Booksy, for a few default photos
             `connect-src 'self' ${cognitoUrl} https://${photoBucket.bucketRegionalDomainName}`,
             "object-src 'none'",
             "base-uri 'self'",
@@ -183,7 +183,7 @@ export class SiteStack extends Stack {
     const apiOrigin = new HttpOrigin(`${api.apiId}.execute-api.${this.region}.${this.urlSuffix}`)
 
     const distribution = new cloudfront.Distribution(this, "Cdn", {
-      comment: "Marigold Studio",
+      comment: "Refinery Studio",
       defaultRootObject: "index.html",
       priceClass: cloudfront.PriceClass.PRICE_CLASS_100,
       httpVersion: cloudfront.HttpVersion.HTTP2_AND_3,
@@ -255,7 +255,7 @@ export class SiteStack extends Stack {
     pages.node.addDependency(assets) // So no page goes live before the files it needs
 
     // Runs once, when the stack is created. Later deploys leave the owner's stylists alone.
-    new AwsCustomResource(this, "SampleStylists", {
+    new AwsCustomResource(this, "FirstStylists", {
       onCreate: {
         service: "DynamoDB",
         action: "batchWriteItem",
@@ -268,13 +268,13 @@ export class SiteStack extends Stack {
             })),
           },
         },
-        physicalResourceId: PhysicalResourceId.of("sample-stylists"),
+        physicalResourceId: PhysicalResourceId.of("first-stylists"),
       },
       policy: AwsCustomResourcePolicy.fromStatements([
         new PolicyStatement({ actions: ["dynamodb:BatchWriteItem"], resources: [table.tableArn] }),
       ]),
       installLatestAwsSdk: false,
-      logGroup: new LogGroup(this, "SampleStylistsLogs", {
+      logGroup: new LogGroup(this, "FirstStylistsLogs", {
         retention: RetentionDays.ONE_WEEK,
         removalPolicy: RemovalPolicy.DESTROY,
       }),

@@ -14,7 +14,7 @@ const nextConfig = {
   // Both stop "next dev" from adding its own files to the repository
   agentRules: false,
   experimental: { agentUpgrade: false },
-  transpilePackages: ["@marigold/shared"],
+  transpilePackages: ["@refinery/shared"],
   outputFileTracingRoot: fileURLToPath(new URL("..", import.meta.url)),
   ...(devApi && {
     skipTrailingSlashRedirect: true,

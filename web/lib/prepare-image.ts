@@ -1,4 +1,4 @@
-import { ACCEPTED_IMAGE_TYPES, MAX_SOURCE_BYTES, MAX_UPLOAD_BYTES } from "@marigold/shared"
+import { ACCEPTED_IMAGE_TYPES, MAX_SOURCE_BYTES, MAX_UPLOAD_BYTES } from "@refinery/shared"
 
 const MAX_DIMENSION = 2000
 const KEEP_AS_IS_BYTES = 1024 * 1024

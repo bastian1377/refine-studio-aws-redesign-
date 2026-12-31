@@ -8,7 +8,7 @@ import {
   serviceTextSchema,
   stylistSchema,
   stylistSlotKey,
-} from "@marigold/shared"
+} from "@refinery/shared"
 import type { ZodType } from "zod"
 import { UserError, json } from "./http"
 import type { Photos } from "./photos"

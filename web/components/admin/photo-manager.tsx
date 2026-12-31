@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react"
 import Image from "next/image"
-import { ACCEPTED_IMAGE_TYPES } from "@marigold/shared"
+import { ACCEPTED_IMAGE_TYPES } from "@refinery/shared"
 import { ImageOff, Images, Loader2, Pencil, Plus, RotateCcw, Trash2, Upload } from "lucide-react"
 import { ConfirmDelete } from "@/components/admin/confirm-delete"
 import { ServiceForm, type EditableService } from "@/components/admin/service-form"

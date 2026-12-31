@@ -7,7 +7,7 @@ import {
   serviceCategories,
   stylistSlot,
   type SlotDefinition,
-} from "@marigold/shared"
+} from "@refinery/shared"
 import { useContent } from "@/components/admin/content-provider"
 import { PhotoManager, type PhotoGroup, type PhotoSpot } from "@/components/admin/photo-manager"
 

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { serviceCategories, type SiteContent } from "@marigold/shared"
+import { serviceCategories, type SiteContent } from "@refinery/shared"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
@@ -11,6 +11,9 @@ import {
   MapPin,
   Phone,
   Mail,
+  Instagram,
+  Facebook,
+  Star,
   MessageSquare,
   ChevronDown,
   ChevronUp,
@@ -26,10 +29,25 @@ import { SALON_EMAIL, SALON_NAME, SALON_PHONE, SHOP_ADDRESS } from "@/lib/salon"
 
 const phoneDigits = SALON_PHONE.replace(/\D/g, "")
 
-const sampleReviews = [
-  { name: "Sample client A", quote: "Quick, friendly and exactly the cut I asked for.", service: "Skin fade" },
-  { name: "Sample client B", quote: "My son sat still the whole time, which never happens.", service: "Kids haircut" },
-  { name: "Sample client C", quote: "The color came out just like the picture I brought.", service: "Full color" },
+// Real reviews of the salon this site is based on. Its name is replaced in brackets.
+const reviews = [
+  {
+    name: "Marcella Ruuemau",
+    quote:
+      "I took my son to [the studio] and had a pleasant experience! Barber Louis was amazing with my son and very patient! We'll definitely be going there from now on! Great with children.",
+    service: "Kids Haircut",
+  },
+  {
+    name: "Bianca Palacios",
+    quote: "Took my girl in for her first-time trim, little to no wait, walk-in, and she loved it! Thank you!",
+    service: "Kids Haircut",
+  },
+  {
+    name: "Raul Franco",
+    quote:
+      "I had an amazing experience at [the studio]. The staff was incredibly friendly and professional. My barber, Yanet, took the time to understand exactly what I wanted and delivered a fantastic haircut. The shop was clean and had a relaxing atmosphere. I would highly recommend [the studio] to anyone looking for top-notch service and a great haircut.",
+    service: "Men's Haircut",
+  },
 ]
 
 export function HomePage({ content }: { content: SiteContent }) {
@@ -163,8 +181,8 @@ export function HomePage({ content }: { content: SiteContent }) {
                   <div className="flex flex-col sm:flex-row gap-4">
                     <div className="flex items-center gap-2">
                       <Clock className="h-5 w-5 text-primary" />
-                      <span>Mon-Sat: 9am-6pm.</span>
-                      <span>Sunday by appointment.</span>
+                      <span>Mon-Sat: 9am-7pm</span>
+                      <span>Sunday by Appointment</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <MapPin className="h-5 w-5 text-primary" />
@@ -266,15 +284,26 @@ export function HomePage({ content }: { content: SiteContent }) {
       <div className="space-y-2">
         <h2 className="text-3xl font-bold tracking-tighter md:text-4xl">What Our Clients Say</h2>
         <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
-          Sample reviews, written for this demo.
+          Read testimonials from our satisfied clients about their experience.
         </p>
       </div>
     </div>
 
     <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {sampleReviews.map((review) => (
+      {reviews.map((review) => (
         <TestimonialCard key={review.name} {...review} rating={5} />
       ))}
+    </div>
+
+    <div className="mt-10 text-center">
+      <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+        <div className="flex">
+          {[1, 2, 3, 4, 5].map((star) => (
+            <Star key={star} className="h-5 w-5 fill-primary text-primary" />
+          ))}
+        </div>
+        <span>4.8 average rating from 100+ reviews</span>
+      </div>
     </div>
   </div>
 </section>
@@ -358,10 +387,51 @@ export function HomePage({ content }: { content: SiteContent }) {
                     <Clock className="h-6 w-6 text-primary mt-1" />
                     <div>
                       <h3 className="font-medium text-lg">Hours</h3>
-                      <p className="text-muted-foreground">Monday - Saturday: 9am - 6pm</p>
-                      <p className="text-muted-foreground">Sunday: By appointment</p>
+                      <p className="text-muted-foreground">Monday - Friday: 9am - 7pm</p>
+                      <p className="text-muted-foreground">Saturday: 10am - 6pm</p>
+                      <p className="text-muted-foreground">Sunday: Closed/By Appointment</p>
                     </div>
                   </div>
+                </div>
+
+                <div className="flex flex-wrap justify-center gap-4 mt-10">
+                  <Button variant="outline" size="lg" asChild>
+                    <Link
+                      href="https://www.instagram.com/_refine_studio?igsh=dDNsc2VoNjRtZXp5"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2"
+                    >
+                      <Instagram className="h-5 w-5" />
+                      Instagram
+                    </Link>
+                  </Button>
+                  <Button variant="outline" size="lg" asChild>
+                    <Link
+                      href="https://www.facebook.com/share/151A5Pnamy/?mibextid=wwXIfr"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2"
+                    >
+                      <Facebook className="h-5 w-5" />
+                      Facebook
+                    </Link>
+                  </Button>
+                  <Button variant="outline" size="lg" asChild>
+                    <Link
+                      href="https://www.yelp.com/biz/refine-studio-odessa"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                        <path d="M18 14v5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-5" />
+                        <path d="M12 9V3" />
+                        <path d="m9 6 3-3 3 3" />
+                      </svg>
+                      Yelp
+                    </Link>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -382,7 +452,7 @@ export function HomePage({ content }: { content: SiteContent }) {
                 />
               )}
               <p className="text-sm text-muted-foreground">
-                {SALON_NAME} is a demo project, not a real salon.
+                © {new Date().getFullYear()} {SALON_NAME}. Portfolio project.
               </p>
             </div>
             <nav className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">

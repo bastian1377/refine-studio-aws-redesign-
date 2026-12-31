@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { bookingLabel, type PublicStylist } from "@marigold/shared"
+import { bookingLabel, type PublicStylist } from "@refinery/shared"
 import { Calendar, MessageSquare, Phone, User } from "lucide-react"
 import { SitePhoto } from "@/components/site-photo"
 import { Button } from "@/components/ui/button"

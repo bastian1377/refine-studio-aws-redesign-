@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ACCEPTED_IMAGE_TYPES, bookingLabel, stylistSchema, type PublicStylist } from "@marigold/shared"
+import { ACCEPTED_IMAGE_TYPES, bookingLabel, stylistSchema, type PublicStylist } from "@refinery/shared"
 import { ExternalLink, Loader2, Pencil, Plus, Trash2, User } from "lucide-react"
 import { ConfirmDelete } from "@/components/admin/confirm-delete"
 import { Field, FieldError } from "@/components/admin/form-field"

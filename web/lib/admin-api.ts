@@ -1,4 +1,4 @@
-import type { ServiceText, StoredContent, Stylist } from "@marigold/shared"
+import type { ServiceText, StoredContent, Stylist } from "@refinery/shared"
 import { getToken } from "@/lib/auth"
 import { prepareImage } from "@/lib/prepare-image"
 

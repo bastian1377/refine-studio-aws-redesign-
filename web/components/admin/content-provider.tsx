@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
-import type { StoredContent } from "@marigold/shared"
+import type { StoredContent } from "@refinery/shared"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { loadContent } from "@/lib/admin-api"

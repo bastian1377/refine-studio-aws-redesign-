@@ -56,8 +56,8 @@ test("nothing in the stack bills by the hour", () => {
 test("folder addresses open the page inside them", () => {
   const code = readFileSync(new URL("../lib/folder-index.js", import.meta.url), "utf8")
   const rewrite = new Function("uri", `${code}; return handler({ request: { uri } }).uri`)
-  expect(["/", "/admin", "/admin/", "/admin/index.txt", "/sample/logo.svg"].map((uri) => rewrite(uri))).toEqual([
-    "/index.html", "/admin/index.html", "/admin/index.html", "/admin/index.txt", "/sample/logo.svg",
+  expect(["/", "/admin", "/admin/", "/admin/index.txt", "/images/logo.jpg"].map((uri) => rewrite(uri))).toEqual([
+    "/index.html", "/admin/index.html", "/admin/index.html", "/admin/index.txt", "/images/logo.jpg",
   ])
 })
 

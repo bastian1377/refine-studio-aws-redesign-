@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Toaster } from "sonner"
 
 export const metadata: Metadata = {
-  title: "Dashboard | Marigold Studio",
+  title: "Dashboard | Refinery Studio",
   robots: { index: false, follow: false },
 }
 

@@ -29,17 +29,17 @@ export const serviceSlotKey = (serviceId: string) => `service:${serviceId}`
 export const stylistSlotKey = (stylistId: string) => `stylist:${stylistId}`
 
 const pageSlots: SlotDefinition[] = [
-  { key: LOGO_SLOT, section: "logo", position: 0, label: "Logo", detail: "Top bar and footer", defaultSrc: "/sample/logo.svg" },
-  { key: HERO_SLOT, section: "hero", position: 0, label: "Hero background", detail: "Large picture at the top of the page", defaultSrc: "/sample/hero.svg" },
-  { key: ABOUT_SLOT, section: "about", position: 0, label: "About photo", detail: "Beside the About text", defaultSrc: "/sample/about.svg" },
+  { key: LOGO_SLOT, section: "logo", position: 0, label: "Logo", detail: "Top bar and footer", defaultSrc: "/images/logo.jpg" },
+  { key: HERO_SLOT, section: "hero", position: 0, label: "Hero background", detail: "Large picture at the top of the page", defaultSrc: "/images/logo.jpg" },
+  { key: ABOUT_SLOT, section: "about", position: 0, label: "About photo", detail: "Beside the About text", defaultSrc: "/images/outside.jpg" },
 ]
 
-const gallerySlots: SlotDefinition[] = [1, 2, 3, 4].map((number, index) => ({
+const gallerySlots: SlotDefinition[] = [null, "/images/inside.jpg", "/images/barber-chair.jpg", null].map((defaultSrc, index) => ({
   key: `gallery:${index + 1}`,
   section: "gallery",
   position: index + 1,
-  label: `Gallery photo ${number}`,
-  defaultSrc: `/sample/gallery-${number}.svg`,
+  label: `Gallery photo ${index + 1}`,
+  defaultSrc,
 }))
 
 const serviceSlots: SlotDefinition[] = serviceCategories.flatMap((category) =>

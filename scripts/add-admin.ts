@@ -16,9 +16,9 @@ if (!email?.includes("@")) {
   process.exit(1)
 }
 
-const { Stacks } = await new CloudFormationClient({}).send(new DescribeStacksCommand({ StackName: "MarigoldSite" }))
+const { Stacks } = await new CloudFormationClient({}).send(new DescribeStacksCommand({ StackName: "RefinerySite" }))
 const UserPoolId = Stacks?.[0]?.Outputs?.find((output) => output.OutputKey === "UserPoolId")?.OutputValue
-if (!UserPoolId) throw new Error("The MarigoldSite stack has no user pool. Deploy it first.")
+if (!UserPoolId) throw new Error("The RefinerySite stack has no user pool. Deploy it first.")
 
 const cognito = new CognitoIdentityProviderClient({})
 try {

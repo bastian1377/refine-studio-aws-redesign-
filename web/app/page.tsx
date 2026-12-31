@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { buildSiteContent, defaultContent } from "@marigold/shared"
+import { buildSiteContent, defaultContent } from "@refinery/shared"
 import { HomePage } from "@/components/home-page"
 
 /**

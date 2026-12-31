@@ -60,7 +60,7 @@ There is one DynamoDB table with one partition key value, `SITE`. The sort key s
 | pk | sk | What it holds |
 |---|---|---|
 | `SITE` | `STYLIST#stylist1` | Name, role, bio, booking link |
-| `SITE` | `SERVICE#hair-full-color` | An edited title, description, price and time |
+| `SITE` | `SERVICE#barber-toddler-cuts-yanet` | An edited title, description, price and time |
 | `SITE` | `SLOT#hero` | Which photo a spot shows |
 | `SITE` | `IMAGE#4e60…` | Where an uploaded photo is in S3 |
 

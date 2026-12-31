@@ -4,9 +4,9 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   title: SALON_NAME,
-  description: "A demo salon website running on AWS serverless services.",
-  robots: { index: false, follow: false }, // A made-up business should not turn up in search results
-  icons: "/sample/logo.svg",
+  description: "Hair, lash and beauty salon in Odessa, Texas.",
+  robots: { index: false, follow: false }, // So this copy never competes with the real salon in search results
+  icons: "/images/logo.jpg",
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -6,7 +6,7 @@ const app = new App()
 // The account and Region come from the AWS profile you deploy with
 const env = { account: process.env.CDK_DEFAULT_ACCOUNT, region: process.env.CDK_DEFAULT_REGION }
 
-new BudgetStack(app, "MarigoldBudget", { env, email: process.env.ALERT_EMAIL })
-new SiteStack(app, "MarigoldSite", { env })
+new BudgetStack(app, "RefineryBudget", { env, email: process.env.ALERT_EMAIL })
+new SiteStack(app, "RefinerySite", { env })
 
-Tags.of(app).add("project", "marigold-studio")
+Tags.of(app).add("project", "refinery-studio")
