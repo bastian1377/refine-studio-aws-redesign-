@@ -1,0 +1,14 @@
+{
+  "name": "@marigold/infra",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "cdk": "cdk", "typecheck": "tsc" },
+  "dependencies": {
+    "@aws-sdk/util-dynamodb": "^3.900.0",
+    "@marigold/shared": "*",
+    "aws-cdk-lib": "^2.280.0",
+    "constructs": "^10.4.0"
+  },
+  "devDependencies": { "aws-cdk": "^2.1153.0", "esbuild": "^0.28.0" }
+}
