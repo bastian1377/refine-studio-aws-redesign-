@@ -11,6 +11,7 @@ const nextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   devIndicators: false,
+  agentRules: false, // Stops "next dev" from adding its own files to the repository
   transpilePackages: ["@marigold/shared"],
   outputFileTracingRoot: fileURLToPath(new URL("..", import.meta.url)),
   ...(devApi && {
